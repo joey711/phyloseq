@@ -20,9 +20,9 @@ merge_samples(x, group, fun=mean)
 \item{x}{(Required). An instance of a phyloseq class that has sample indices. This includes 
 \code{\link{sample_data-class}}, \code{\link{otu_table-class}}, and \code{\link{phyloseq-class}}.}
 
-\item{group}{(Required). Either the a single character string matching a variable name in
-the corresponding sample_data of \code{x}, or a factor with the same length as
-the number of samples in \code{x}.}
+\item{group}{(Required). A single character string naming a variable in
+the sample data of \code{x}, or a factor with one value per sample in
+the same order as the samples in \code{x}.}
 
 \item{fun}{(Optional). The function that will be used to merge the values that
 correspond to the same group for each variable. It must take a numeric vector
