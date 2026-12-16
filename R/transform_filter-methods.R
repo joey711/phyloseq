@@ -172,7 +172,7 @@ rarefy_even_depth <- function(physeq, sample.size=min(sample_sums(physeq)),
 	# enforce orientation as species-are-rows, for assignment
 	if(!taxa_are_rows(newsub)){newsub <- t(newsub)}
 	# apply through each sample, and replace
-	newotu <- apply(otu_table(newsub), 2, rarefaction_subsample,
+	newotu <- apply(as(otu_table(newsub), "matrix"), 2, rarefaction_subsample,
 									sample.size=sample.size, replace=replace)
 	# Add OTU names to the row indices
 	rownames(newotu) <- taxa_names(physeq)
